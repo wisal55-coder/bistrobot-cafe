@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="BistroBot Café — exceptional coffee, delicious food and friendly service. Meet Bella, our virtual café assistant.">
+<title>BistroBot Café | Taste the Experience</title>
+<style>
+:root {
+  --gold:#d6ae62;
+  --black:#101010;
+  --panel:#191919;
+  --cream:#f7f1e6;
+  --muted:#b8b0a2;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--cream);font-family:Arial,sans-serif;line-height:1.6}
+button,input,textarea,select{font:inherit}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:10;background:#101010ed;border-bottom:1px solid #ffffff18;padding:16px 7%}
+nav{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-family:Georgia,serif;font-size:25px;color:var(--gold);font-weight:bold}
+nav ul{display:flex;gap:25px;list-style:none;flex-wrap:wrap}
+nav a:hover{color:var(--gold)}
+.hero{min-height:540px;display:flex;align-items:center;padding:80px 9%;background:linear-gradient(90deg,#101010 5%,#101010d9 48%,#10101035),url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1800') center/cover}
+.hero-content{max-width:650px}
+.eyebrow{color:var(--gold);letter-spacing:4px;text-transform:uppercase;font-size:12px}
+h1{font-family:Georgia,serif;font-size:clamp(42px,7vw,76px);line-height:1.1;margin:20px 0}
+h1 span,h2 span{color:var(--gold)}
+.hero p{color:#ded8ce;max-width:520px;margin-bottom:28px}
+.btn{display:inline-block;background:var(--gold);color:#17130c;padding:13px 23px;border:0;border-radius:3px;font-weight:bold;cursor:pointer}
+.btn:hover{background:#f0ca82}
+section{padding:75px 8%}
+.section-title{text-align:center;margin-bottom:38px}
+.section-title h2{font-family:Georgia,serif;font-size:38px;margin:8px 0}
+.section-title p{color:var(--muted)}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+.about img{width:100%;height:340px;object-fit:cover;border-radius:5px}
+.about h2{font:38px Georgia,serif;margin-bottom:16px}
+.about p{color:var(--muted);margin-bottom:16px}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.food-card{background:var(--panel);border:1px solid #ffffff12;border-radius:6px;overflow:hidden}
+.food-card img{width:100%;height:190px;object-fit:cover}
+.food-info{padding:18px}
+.food-info h3{font:22px Georgia,serif}
+.food-info p{color:var(--muted);font-size:14px;margin:8px 0}
+.price{color:var(--gold);font-weight:bold;font-size:19px}
+.food-info button{margin-top:12px}
+.dark-section{background:#171717}
+.hours-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center}
+.hour-card{background:#202020;padding:25px;border:1px solid #ffffff12}
+.hour-card h3{color:var(--gold);margin-bottom:10px}
+.hour-card p{color:var(--muted)}
+.booking{max-width:650px;margin:auto;background:var(--panel);padding:28px;border:1px solid #ffffff20;border-radius:6px}
+.booking input,.booking select,.booking textarea{width:100%;padding:12px;margin:7px 0 15px;background:#101010;border:1px solid #555;color:white;border-radius:3px}
+.booking label{font-size:14px;color:var(--muted)}
+.booking .btn{width:100%}
+.notice{font-size:12px;color:var(--muted);margin-top:12px}
+footer{padding:35px 8%;text-align:center;background:#080808;color:var(--muted)}
+footer strong{color:var(--gold)}
+/* Bella chatbot */
+.chat-launcher{position:fixed;bottom:22px;right:22px;z-index:30;border:0;border-radius:50px;background:var(--gold);color:#111;padding:15px 21px;font-weight:bold;cursor:pointer;box-shadow:0 5px 25px #0008}
+.chat-window{position:fixed;right:22px;bottom:88px;width:min(370px,calc(100vw - 30px));height:490px;max-height:75vh;background:#171717;border:1px solid var(--gold);border-radius:12px;z-index:30;display:none;flex-direction:column;overflow:hidden;box-shadow:0 15px 50px #000a}
+.chat-window.open{display:flex}
+.chat-header{background:#242019;padding:16px;display:flex;justify-content:space-between;align-items:center}
+.chat-header strong{color:var(--gold)}
+.chat-header small{display:block;color:#c9c1b5}
+.chat-header button{background:none;border:0;color:white;font-size:23px;cursor:pointer}
+.chat-messages{padding:15px;flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+.message{max-width:88%;padding:11px 13px;border-radius:12px;font-size:14px;white-space:pre-wrap}
+.bot{background:#302b23;align-self:flex-start}
+.user{background:#b58d48;color:#111;align-self:flex-end}
+.chat-options{padding:0 12px 10px;display:flex;gap:7px;flex-wrap:wrap}
+.chat-options button{font-size:12px;border:1px solid var(--gold);background:transparent;color:var(--gold);padding:7px 10px;border-radius:20px;cursor:pointer}
+.chat-input{display:flex;padding:12px;border-top:1px solid #ffffff20;gap:8px}
+.chat-input input{flex:1;min-width:0;background:#252525;border:1px solid #555;padding:11px;color:white;border-radius:5px}
+.chat-input button{background:var(--gold);border:0;padding:0 15px;border-radius:5px;cursor:pointer;font-weight:bold}
+@media(max-width:800px){
+ nav{align-items:flex-start;flex-direction:column}
+ nav ul{gap:14px;font-size:13px}
+ .about{grid-template-columns:1fr}
+ .menu-grid{grid-template-columns:repeat(2,1fr)}
+ .hours-grid{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+ section{padding:55px 6%}
+ .menu-grid{grid-template-columns:1fr}
+ .hero{min-height:470px;padding:55px 7%}
+ .section-title h2{font-size:31px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<nav>
+<a href="#" class="logo">BISTROBOT CAFÉ</a>
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#menu">Menu</a></li>
+<li><a href="#hours">Hours</a></li>
+<li><a href="#booking">Reservations</a></li>
+</ul>
+</nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+<div class="hero-content">
+<div class="eyebrow">Welcome to BistroBot Café</div>
+<h1>Good Food.<br><span>Great Moments.</span></h1>
+<p>Discover handcrafted coffee, delicious international favorites and desserts made for memorable moments.</p>
+<a href="#menu" class="btn">Explore Our Menu</a>
+</div>
+</section>
+
+<section id="about" class="about">
+<img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1000" alt="Cozy café interior">
+<div>
+<div class="eyebrow">Our Story</div>
+<h2>A Little Place for <span>Big Flavours</span></h2>
+<p>Welcome to BistroBot Café, where great coffee meets delicious international cuisine. From freshly brewed cappuccinos to satisfying burgers and sweet desserts, there's something for every taste.</p>
+<p>Relax, explore our menu and let our virtual assistant Bella help you find your next favorite.</p>
+</div>
+</section>
+
+<section id="menu" class="dark-section">
+<div class="section-title">
+<div class="eyebrow">Made with care</div>
+<h2>Our <span>Popular Menu</span></h2>
+<p>A selection of café favorites with demonstration prices.</p>
+</div>
+<div class="menu-grid" id="menuGrid"></div>
+</section>
+
+<section id="hours">
+<div class="section-title">
+<div class="eyebrow">Come visit us</div>
+<h2>Opening <span>Hours</span></h2>
+<p>Sample opening schedule for this demo café.</p>
+</div>
+<div class="hours-grid">
+<div class="hour-card"><h3>Monday – Friday</h3><p>9:00 AM – 10:00 PM</p></div>
+<div class="hour-card"><h3>Saturday</h3><p>10:00 AM – 11:00 PM</p></div>
+<div class="hour-card"><h3>Sunday</h3><p>10:00 AM – 9:00 PM</p></div>
+</div>
+</section>
+
+<section id="booking" class="dark-section">
+<div class="section-title">
+<div class="eyebrow">Save your spot</div>
+<h2>Reservation <span>Enquiry</span></h2>
+<p>Send a sample reservation enquiry to try the demo.</p>
+</div>
+<form class="booking" id="bookingForm">
+<label for="guestName">Your name</label>
+<input id="guestName" required placeholder="Enter your name">
+<label for="guestEmail">Email address</label>
+<input id="guestEmail" type="email" required placeholder="you@example.com">
+<label for="guestDate">Preferred date</label>
+<input id="guestDate" type="date" required>
+<label for="guestCount">Number of guests</label>
+<select id="guestCount">
+<option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
+</select>
+<label for="guestMessage">Additional requests</label>
+<textarea id="guestMessage" rows="3" placeholder="Any special requests?"></textarea>
+<button class="btn" type="submit">Send Demo Enquiry</button>
+<p class="notice">Demo only: this form does not send or store a real booking.</p>
+</form>
+</section>
+</main>
+
+<footer>
+<p><strong>BistroBot Café</strong> — Taste the Experience.</p>
+<p>Demo restaurant website and virtual assistant.</p>
+<p>© <span id="year"></span> BistroBot Café. All rights reserved.</p>
+</footer>
+
+<button class="chat-launcher" id="chatLauncher" aria-label="Open Bella chatbot">✦ Chat with Bella</button>
+
+<div class="chat-window" id="chatWindow" role="dialog" aria-label="Bella café assistant">
+<div class="chat-header">
+<div><strong>✦ Bella</strong><small>Your BistroBot Café Assistant · Online</small></div>
+<button id="closeChat" aria-label="Close chat">×</button>
+</div>
+<div class="chat-messages" id="chatMessages" aria-live="polite">
+<div class="message bot">Hello and welcome to BistroBot Café! I'm Bella. How may I help you today?</div>
+</div>
+<div class="chat-options">
+<button data-question="Show me the menu">View menu</button>
+<button data-question="What are your opening hours?">Opening hours</button>
+<button data-question="I want to make a reservation">Reservations</button>
+<button data-question="Do you offer delivery?">Delivery</button>
+</div>
+<form class="chat-input" id="chatForm">
+<input id="chatInput" placeholder="Ask Bella anything..." autocomplete="off" aria-label="Message Bella">
+<button type="submit">Send</button>
+</form>
+</div>
+
+<script>
+const products = [
+{name:"Classic Cappuccino",desc:"Espresso with steamed milk and silky foam.",price:"$4.50",image:"photo-1570968915860-54d5c301fa9f"},
+{name:"Gourmet Beef Burger",desc:"Juicy beef patty, fresh lettuce and house sauce.",price:"$12.00",image:"photo-1568901346375-23c9450c58cd"},
+{name:"Margherita Pizza",desc:"Tomato, mozzarella, basil and crispy crust.",price:"$13.50",image:"photo-1579751626657-72bc17010498"},
+{name:"Chocolate Cake",desc:"Rich chocolate cake with creamy ganache.",price:"$6.00",image:"photo-1578985545062-69928b1d9587"},
+{name:"Fresh Club Sandwich",desc:"Toasted bread with fresh vegetables and cheese.",price:"$8.50",image:"photo-1528735602780-2552fd46c7af"},
+{name:"Strawberry Milkshake",desc:"A refreshing creamy strawberry treat.",price:"$5.00",image:"photo-1572490122747-3968b75cc699"}
+];
+
+const menuGrid=document.getElementById("menuGrid");
+products.forEach(item=>{
+ const card=document.createElement("article");
+ card.className="food-card";
+ const img=document.createElement("img");
+ img.src=`https://images.unsplash.com/${item.image}?w=700`;
+ img.alt=item.name;
+ img.loading="lazy";
+ const info=document.createElement("div");
+ info.className="food-info";
+ const title=document.createElement("h3");
+ title.textContent=item.name;
+ const desc=document.createElement("p");
+ desc.textContent=item.desc;
+ const price=document.createElement("div");
+ price.className="price";
+ price.textContent=item.price;
+ const button=document.createElement("button");
+ button.className="btn";
+ button.textContent="Ask Bella";
+ button.addEventListener("click",()=>{
+   openChat();
+   addMessage("user","Tell me about "+item.name);
+   respond(item.name);
+ });
+ info.append(title,desc,price,button);
+ card.append(img,info);
+ menuGrid.append(card);
+});
+
+document.getElementById("year").textContent=new Date().getFullYear();
+
+const chatWindow=document.getElementById("chatWindow");
+const chatMessages=document.getElementById("chatMessages");
+const chatInput=document.getElementById("chatInput");
+
+function openChat(){
+ chatWindow.classList.add("open");
+ document.getElementById("chatLauncher").setAttribute("aria-expanded","true");
+}
+document.getElementById("chatLauncher").addEventListener("click",openChat);
+document.getElementById("closeChat").addEventListener("click",()=>{
+ chatWindow.classList.remove("open");
+ document.getElementById("chatLauncher").setAttribute("aria-expanded","false");
+});
+
+function addMessage(type,text){
+ const message=document.createElement("div");
+ message.className="message "+type;
+ message.textContent=text;
+ chatMessages.appendChild(message);
+ chatMessages.scrollTop=chatMessages.scrollHeight;
+}
+
+function respond(question){
+ const q=question.toLowerCase();
+ let answer="Thanks for your question! I can help with our menu, prices, opening hours, reservations and delivery information. What would you like to know?";
+ const product=products.find(p=>q.includes(p.name.toLowerCase()));
+ if(product){
+   answer=`${product.name} costs ${product.price}. ${product.desc} Would you like to explore another menu item?`;
+ }else if(q.includes("menu")||q.includes("food")||q.includes("dish")){
+   answer="Here are some favorites: Classic Cappuccino ($4.50), Gourmet Beef Burger ($12), Margherita Pizza ($13.50), Chocolate Cake ($6), Club Sandwich ($8.50) and Strawberry Milkshake ($5).";
+ }else if(q.includes("price")||q.includes("cost")){
+   answer="Our sample prices range from $4.50 for coffee to $13.50 for pizza. Ask me about any menu item for its price.";
+ }else if(q.includes("hour")||q.includes("open")||q.includes("close")||q.includes("time")){
+   answer="Our sample hours are Monday–Friday, 9 AM–10 PM; Saturday, 10 AM–11 PM; Sunday, 10 AM–9 PM.";
+ }else if(q.includes("reserv")||q.includes("table")||q.includes("book")){
+   answer="We'd love to help! Please use the Reservation Enquiry form on our website to try submitting your preferred date and guest count. This is a demo and doesn't confirm a real booking.";
+ }else if(q.includes("deliver")||q.includes("takeaway")||q.includes("takeout")){
+   answer="Delivery and takeaway availability has not been configured in this demo. Please contact the restaurant directly for actual service details.";
+ }else if(q.includes("location")||q.includes("address")||q.includes("where")){
+   answer="This is a demonstration café website. A real restaurant owner can add their address and map here.";
+ }else if(q.includes("hello")||q.includes("hi")||q.includes("hey")){
+   answer="Hello! Lovely to meet you. Would you like to explore our menu, check opening hours or make a reservation enquiry?";
+ }else if(q.includes("thank")){
+   answer="You're very welcome! I'm always happy to help. Enjoy exploring BistroBot Café!";
+ }
+ setTimeout(()=>addMessage("bot",answer),350);
+}
+
+document.getElementById("chatForm").addEventListener("submit",event=>{
+ event.preventDefault();
+ const question=chatInput.value.trim();
+ if(!question)return;
+ addMessage("user",question);
+ chatInput.value="";
+ respond(question);
+});
+
+document.querySelectorAll(".chat-options button").forEach(button=>{
+ button.addEventListener("click",()=>{
+   const question=button.dataset.question;
+   addMessage("user",question);
+   respond(question);
+ });
+});
+
+document.getElementById("bookingForm").addEventListener("submit",event=>{
+ event.preventDefault();
+ alert("Thank you! Your demo reservation enquiry was completed successfully. No real booking was created or sent.");
+ event.target.reset();
+});
+</script>
+</body>
+</html>
