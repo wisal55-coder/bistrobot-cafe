@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="BistroBot Café — exceptional coffee, delicious food and friendly service. Meet Bella, our virtual café assistant.">
 <title>BistroBot Café | Taste the Experience</title>
+
 <style>
 :root {
   --gold:#d6ae62;
@@ -60,6 +61,22 @@ section{padding:75px 8%}
 .notice{font-size:12px;color:var(--muted);margin-top:12px}
 footer{padding:35px 8%;text-align:center;background:#080808;color:var(--muted)}
 footer strong{color:var(--gold)}
+
+/* WhatsApp button */
+.whatsapp-button{
+  position:fixed;
+  left:22px;
+  bottom:22px;
+  z-index:30;
+  background:#218c58;
+  color:white;
+  padding:13px 20px;
+  border-radius:30px;
+  font-weight:bold;
+  box-shadow:0 5px 20px #0008;
+}
+.whatsapp-button:hover{background:#176d43}
+
 /* Bella chatbot */
 .chat-launcher{position:fixed;bottom:22px;right:22px;z-index:30;border:0;border-radius:50px;background:var(--gold);color:#111;padding:15px 21px;font-weight:bold;cursor:pointer;box-shadow:0 5px 25px #0008}
 .chat-window{position:fixed;right:22px;bottom:88px;width:min(370px,calc(100vw - 30px));height:490px;max-height:75vh;background:#171717;border:1px solid var(--gold);border-radius:12px;z-index:30;display:none;flex-direction:column;overflow:hidden;box-shadow:0 15px 50px #000a}
@@ -77,6 +94,7 @@ footer strong{color:var(--gold)}
 .chat-input{display:flex;padding:12px;border-top:1px solid #ffffff20;gap:8px}
 .chat-input input{flex:1;min-width:0;background:#252525;border:1px solid #555;padding:11px;color:white;border-radius:5px}
 .chat-input button{background:var(--gold);border:0;padding:0 15px;border-radius:5px;cursor:pointer;font-weight:bold}
+
 @media(max-width:800px){
  nav{align-items:flex-start;flex-direction:column}
  nav ul{gap:14px;font-size:13px}
@@ -92,8 +110,8 @@ footer strong{color:var(--gold)}
 }
 </style>
 </head>
-<body>
 
+<body>
 <header>
 <nav>
 <a href="#" class="logo">BISTROBOT CAFÉ</a>
@@ -182,6 +200,12 @@ footer strong{color:var(--gold)}
 
 <button class="chat-launcher" id="chatLauncher" aria-label="Open Bella chatbot">✦ Chat with Bella</button>
 
+<a href="https://wa.me/10000000000?text=Hello%20BistroBot%20Cafe%2C%20I%20have%20a%20question."
+target="_blank" rel="noopener noreferrer"
+class="whatsapp-button" aria-label="Contact restaurant on WhatsApp">
+WhatsApp Us
+</a>
+
 <div class="chat-window" id="chatWindow" role="dialog" aria-label="Bella café assistant">
 <div class="chat-header">
 <div><strong>✦ Bella</strong><small>Your BistroBot Café Assistant · Online</small></div>
@@ -213,30 +237,39 @@ const products = [
 ];
 
 const menuGrid=document.getElementById("menuGrid");
+
 products.forEach(item=>{
  const card=document.createElement("article");
  card.className="food-card";
+
  const img=document.createElement("img");
  img.src=`https://images.unsplash.com/${item.image}?w=700`;
  img.alt=item.name;
  img.loading="lazy";
+
  const info=document.createElement("div");
  info.className="food-info";
+
  const title=document.createElement("h3");
  title.textContent=item.name;
+
  const desc=document.createElement("p");
  desc.textContent=item.desc;
+
  const price=document.createElement("div");
  price.className="price";
  price.textContent=item.price;
+
  const button=document.createElement("button");
  button.className="btn";
  button.textContent="Ask Bella";
+
  button.addEventListener("click",()=>{
    openChat();
    addMessage("user","Tell me about "+item.name);
    respond(item.name);
  });
+
  info.append(title,desc,price,button);
  card.append(img,info);
  menuGrid.append(card);
@@ -252,7 +285,9 @@ function openChat(){
  chatWindow.classList.add("open");
  document.getElementById("chatLauncher").setAttribute("aria-expanded","true");
 }
+
 document.getElementById("chatLauncher").addEventListener("click",openChat);
+
 document.getElementById("closeChat").addEventListener("click",()=>{
  chatWindow.classList.remove("open");
  document.getElementById("chatLauncher").setAttribute("aria-expanded","false");
@@ -268,8 +303,10 @@ function addMessage(type,text){
 
 function respond(question){
  const q=question.toLowerCase();
- let answer="Thanks for your question! I can help with our menu, prices, opening hours, reservations and delivery information. What would you like to know?";
+ let answer="Thanks for your question! I can help with our menu, prices, opening hours, reservations and delivery information.";
+
  const product=products.find(p=>q.includes(p.name.toLowerCase()));
+
  if(product){
    answer=`${product.name} costs ${product.price}. ${product.desc} Would you like to explore another menu item?`;
  }else if(q.includes("menu")||q.includes("food")||q.includes("dish")){
@@ -279,7 +316,7 @@ function respond(question){
  }else if(q.includes("hour")||q.includes("open")||q.includes("close")||q.includes("time")){
    answer="Our sample hours are Monday–Friday, 9 AM–10 PM; Saturday, 10 AM–11 PM; Sunday, 10 AM–9 PM.";
  }else if(q.includes("reserv")||q.includes("table")||q.includes("book")){
-   answer="We'd love to help! Please use the Reservation Enquiry form on our website to try submitting your preferred date and guest count. This is a demo and doesn't confirm a real booking.";
+   answer="We'd love to help! Please use the Reservation Enquiry form on our website. This is a demo and doesn't confirm a real booking.";
  }else if(q.includes("deliver")||q.includes("takeaway")||q.includes("takeout")){
    answer="Delivery and takeaway availability has not been configured in this demo. Please contact the restaurant directly for actual service details.";
  }else if(q.includes("location")||q.includes("address")||q.includes("where")){
@@ -289,6 +326,7 @@ function respond(question){
  }else if(q.includes("thank")){
    answer="You're very welcome! I'm always happy to help. Enjoy exploring BistroBot Café!";
  }
+
  setTimeout(()=>addMessage("bot",answer),350);
 }
 
